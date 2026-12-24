@@ -36,7 +36,7 @@ class EventService:
         name = clean_text(student_name, "Student name")
         if self._match(event, name) is not None:
             raise RegistrationError("This student is already registered.")
-        if len(event.students) >= event.capacity:
+        if len(event.students) > event.capacity:
             raise RegistrationError("This event is full.")
         event.students.append(name)
         self._save()
